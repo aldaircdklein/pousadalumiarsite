@@ -12,6 +12,32 @@
         <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16x16.png">
     </head>
     <body>
+        <div class="modal fade" id="modalLocation" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="false">
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title">Bem vindo</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body" style="text-align: center;">
+                <div class="row" style="margin-bottom:10px">
+                  <img src="./assets/BDRJ.webp" class="img-thumbnail" style="width: 50%" alt="pousada lumiar Rio de Janeiro">
+                  <img src="./assets/BDNF.webp" class="img-thumbnail" style="width: 50%" alt="pousada lumiar Nova Friburgo">
+                </div>
+                <div class="alert alert-success">
+                  <h3>Seja bem vindo á Pousada Lumiar</h3>
+                </div>
+                <p>Pousada situada em:</p>
+                <p><strong>Lumiar</strong> - <strong>Nova Friburgo</strong> - <strong>Rio de Janeiro</strong></p>
+                <p>Para mais informações entre em contato pelos telefones:</p>
+                <p>(22) 99879-0621 ou (22) 2542-4379</p>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+              </div>
+            </div>
+          </div>
+        </div>
         <div class="container-fluid">
             <img src="./assets/ban1.webp" class="img-fluid mx-auto d-block" alt="lumiar centro">
             <div class="menu-home mx-auto">
@@ -22,6 +48,11 @@
                 <img onclick="navigation('maisfotos.html')" src="./assets/maisfotos.webp" class="img-fluid item-menu" alt="mais fotos pousada">
             </div>
             <h1 style="text-align: center;"><span class="badge bg-success">Seja bem vindo!</span></h1>
+            <div class="alert alert-info">
+              <h6 style="text-align: center;">Site oficial: <strong>Lumiar</strong> - 
+                <strong><img src="./assets/BDNF.webp" class="img-thumbnail" style="width: 30px" alt="Nova Friburgo"> Nova Friburgo</strong> - 
+                <strong><img src="./assets/BDRJ.webp" class="img-thumbnail" style="width: 30px" alt="Rio de Janeiro"> Rio de Janeiro</strong></h6>
+            </div>
             <div id="carouselExampleControls" class="carousel slide mx-auto d-block" data-bs-ride="carousel">
                 <div class="carousel-inner">
                   <div class="carousel-item active">
@@ -122,6 +153,11 @@
             function navigation(route) {
                 window.location.href = `${URLBASE}/${route}`
             }
+            let modalInit = new bootstrap.Modal(document.getElementById('modalLocation'))
+            modalInit.show()
+            setTimeout(()=>{
+              modalInit.hide()
+            }, 15000)
         </script>
     </body>
 </html>
