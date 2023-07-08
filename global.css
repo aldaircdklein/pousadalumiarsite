@@ -4,23 +4,36 @@
     border-bottom-right-radius: 15px;
 }
 .menu-home {
-    display: grid;
-    grid-template-columns: auto auto auto auto auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     margin-top: 15px;
     margin-bottom: 55px;
-    width: 60%;
     border-bottom-left-radius: 15px;
     border-bottom-right-radius: 15px;
 }
 .item-menu {
-    margin-top: 5px;
-    margin-bottom: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 5px;
+    height: 50px;
+    width: 180px;
     padding-left: 5px;
     padding-right: 5px;
+    background-image: url("./assets/basebutton.webp");
+    background-size: cover;
+    border-radius: 5px;
+    color: white;
+    font-weight: bold;
+    text-shadow: 0px 0px 5px black;
+    user-select: none;
+    gap: 5px;
 }
 .item-menu:hover {
     border-bottom: solid 10px;
     border-color: green;
+    box-shadow: 0px 0px 5px black;
 }
 .item-menu:active {
     border-color: blue;
@@ -55,12 +68,18 @@
     height: 100%;
     color: white;
 }
+.item-video {
+    width: 100%;
+    height: 600px;    
+}
+svg {
+    filter: drop-shadow(0px 0px 5px black);
+}
 @media (max-width: 480px) {
     .img-fluid {
         border-radius: 0px;
     }
     .menu-home {
-        grid-template-columns: auto auto auto;
         width: 100%;
         border-radius: 0px;
     }
@@ -70,10 +89,22 @@
     .carousel {
         width: 100%;
     }
+    .item-video {
+        width: 100%;
+        height: 20em;    
+    }
 }
 @media (max-width: 768px) and (min-width: 480px){
     .menu-home {
-        grid-template-columns: auto auto auto auto auto;
+        width: 100%;
+        border-radius: 0px;
+    }
+    .img-fluid {
+        width: 100%;
+    }
+}
+@media (max-width: 1000px) and (min-width: 768px){
+    .menu-home {
         width: 100%;
         border-radius: 0px;
     }
