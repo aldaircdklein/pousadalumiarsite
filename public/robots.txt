@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+# Imagens podem ser indexadas (Google Imagens)
+User-agent: Googlebot-Image
+Allow: /assets/
+
+Sitemap: https://pousadalumiar.com/sitemap.xml

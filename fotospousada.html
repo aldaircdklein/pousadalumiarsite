@@ -1,421 +1,50 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-        <meta name="description" content="Pousada no centro de Lumiar, com tv, wi-fi, estacionamento e café da manhã. Pousadas em Lumiar centro, venha fazer sua reserva conosco.">
-        <title>Pousada Lumiar | Fotos da Pousada</title>
-        
-        <!-- Google Fonts (Inter) -->
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-        
-        <!-- Bootstrap 5 CSS -->
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
-        
-        <!-- Favicon -->
-        <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
-        <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16x16.png">
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="google-site-verification" content="google7db6a922885f8d76" />
+    <meta name="theme-color" content="#12211b" />
 
-        <!-- CSS Nativo Personalizado (Padrão SaaS Responsivo Expandido) -->
-        <style>
-            :root {
-                --primary-color: #0f172a;
-                --accent-color: #059669;
-                --bg-light: #f1f5f9;
-                --card-bg: #ffffff;
-                --radius-lg: 16px;
-                --radius-md: 12px;
-                --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-                --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.03);
-            }
+    <title>Pousada Lumiar | Fotos da Pousada</title>
+    <meta
+      name="description"
+      content="Galeria de fotos da Pousada Lumiar: quartos, áreas comuns, café da manhã e detalhes da hospedagem no centro de Lumiar, Nova Friburgo (RJ)."
+    />
+    <meta name="keywords" content="fotos pousada lumiar, quartos pousada lumiar, pousada lumiar fotos, hospedagem lumiar" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://pousadalumiar.com/fotospousada.html" />
 
-            body {
-                font-family: 'Inter', sans-serif;
-                background-color: var(--bg-light);
-                color: #334155;
-                overflow-x: hidden;
-                margin: 0;
-            }
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pousada Lumiar" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://pousadalumiar.com/fotospousada.html" />
+    <meta property="og:title" content="Pousada Lumiar | Fotos da Pousada" />
+    <meta property="og:description" content="Conheça em imagens os quartos e ambientes da Pousada Lumiar, no centro de Lumiar." />
+    <meta property="og:image" content="https://pousadalumiar.com/assets/banner.webp" />
+    <meta property="og:image:alt" content="Fotos da Pousada Lumiar" />
 
-            /* Container SaaS Fluido para Desktop e Compacto para Mobile */
-            .app-container {
-                max-width: 1200px;
-                margin: 0 auto;
-                background-color: #ffffff;
-                min-height: 100vh;
-                box-shadow: var(--shadow-lg);
-                position: relative;
-                padding-bottom: 50px;
-            }
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Pousada Lumiar | Fotos da Pousada" />
+    <meta name="twitter:description" content="Conheça em imagens os quartos e ambientes da Pousada Lumiar." />
+    <meta name="twitter:image" content="https://pousadalumiar.com/assets/banner.webp" />
 
-            @media (min-width: 992px) {
-                .app-container {
-                    margin: 24px auto;
-                    border-radius: var(--radius-lg);
-                    overflow: hidden;
-                }
-            }
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="/assets/favicon-32x32.png" />
 
-            /* Banner Superior Estilo Capa SaaS */
-            .hero-banner {
-                width: 100%;
-                height: 180px;
-                object-fit: cover;
-            }
-
-            @media (min-width: 992px) {
-                .hero-banner {
-                    height: 350px;
-                }
-            }
-
-            /* Menu em Grade Responsivo */
-            .menu-grid {
-                display: grid;
-                grid-template-columns: repeat(2, 1fr);
-                gap: 12px;
-                padding: 20px;
-                background: #ffffff;
-                margin-top: -10px;
-                border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-                box-shadow: 0 -10px 25px -3px rgba(0, 0, 0, 0.06);
-                position: relative;
-                z-index: 10;
-            }
-
-            @media (min-width: 576px) {
-                .menu-grid { 
-                    grid-template-columns: repeat(3, 1fr); 
-                    margin-top: -10px;
-                }
-            }
-
-            @media (min-width: 992px) {
-                .menu-grid { 
-                    grid-template-columns: repeat(6, 1fr);
-                    max-width: 90%;
-                    margin: -30px auto 20px auto;
-                    border-radius: var(--radius-lg);
-                    box-shadow: var(--shadow-lg);
-                }
-            }
-
-            .item-menu {
-                background: var(--bg-light);
-                border: 1px solid #e2e8f0;
-                padding: 16px 12px;
-                border-radius: var(--radius-md);
-                text-align: center;
-                cursor: pointer;
-                transition: all 0.2s ease;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                gap: 8px;
-                font-size: 0.75rem;
-                font-weight: 600;
-                color: var(--primary-color);
-                text-decoration: none;
-            }
-
-            .item-menu:hover {
-                background: var(--accent-color);
-                color: #ffffff;
-                border-color: var(--accent-color);
-                transform: translateY(-3px);
-            }
-
-            .item-menu:hover svg path { fill: #ffffff; }
-
-            .item-menu svg { width: 22px; height: 22px; }
-            .item-menu svg path { fill: var(--accent-color); transition: fill 0.2s ease; }
-
-            /* Estilização da Galeria de Fotos */
-            .photo-grid-container {
-                display: grid;
-                grid-template-columns: 1fr;
-                gap: 16px;
-                margin-bottom: 24px;
-            }
-
-            @media (min-width: 768px) {
-                .photo-grid-container {
-                    grid-template-columns: repeat(2, 1fr);
-                }
-            }
-
-            .photo-card {
-                background: var(--card-bg);
-                border: 1px solid #e2e8f0;
-                border-radius: var(--radius-md);
-                overflow: hidden;
-                box-shadow: var(--shadow-sm);
-                transition: all 0.2s ease;
-                cursor: pointer;
-            }
-
-            .photo-card:hover {
-                border-color: var(--accent-color);
-                transform: translateY(-3px);
-                box-shadow: var(--shadow-lg);
-            }
-
-            .photo-card img {
-                width: 100%;
-                height: 260px;
-                object-fit: cover;
-                transition: transform 0.3s ease;
-            }
-
-            .photo-card:hover img {
-                transform: scale(1.02);
-            }
-
-            /* Destaque para foto principal */
-            .photo-card.full-width {
-                grid-column: 1 / -1;
-            }
-
-            .photo-card.full-width img {
-                height: 380px;
-            }
-
-            @media (max-width: 768px) {
-                .photo-card.full-width img {
-                    height: 240px;
-                }
-            }
-
-            /* Grid de Contato inferior */
-            .contact-grid {
-                display: grid;
-                grid-template-columns: 1fr;
-                gap: 16px;
-            }
-
-            @media (min-width: 768px) {
-                .contact-grid {
-                    grid-template-columns: repeat(3, 1fr);
-                }
-            }
-
-            .contact-saas-card {
-                background: var(--card-bg);
-                border: 1px solid #e2e8f0;
-                border-radius: var(--radius-md);
-                transition: all 0.2s ease;
-                text-decoration: none;
-                color: inherit;
-                box-shadow: var(--shadow-sm);
-                height: 100%;
-                display: flex;
-                align-items: center;
-                padding: 16px;
-                gap: 16px;
-            }
-
-            .contact-saas-card:hover {
-                border-color: var(--accent-color);
-                transform: translateY(-3px);
-                box-shadow: var(--shadow-lg);
-                color: inherit;
-            }
-        </style>
-    </head>
-    <body>
-
-        <!-- Modal para Visualização de Imagens Ampliadas -->
-        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-xl modal-dialog-centered">
-                <div class="modal-content bg-transparent border-0">
-                    <div class="modal-body p-0 text-center" id="modalImage">
-                        <!-- Imagem injetada via JS -->
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="app-container">
-            
-            <!-- Banner Principal Expandido -->
-            <img src="./assets/ban1.webp" class="hero-banner" alt="Pousada Lumiar Centro">
-
-            <!-- Menu em Grade Responsivo -->
-            <div class="menu-grid">
-              <div onclick="navigation('index.html')" class="item-menu">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M575.8 255.5c0 18-15 32.1-32 32.1h-32l.7 160.2c0 2.7-.2 5.4-.5 8.1V472c0 22.1-17.9 40-40 40H456c-1.1 0-2.2 0-3.3-.1c-1.4 .1-2.8 .1-4.2 .1H416 392c-22.1 0-40-17.9-40-40V448 384c0-17.7-14.3-32-32-32H256c-17.7 0-32 14.3-32 32v64 24c0 22.1-17.9 40-40 40H160 128.1c-1.5 0-3-.1-4.5-.2c-1.2 .1-2.4 .2-3.6 .2H104c-22.1 0-40-17.9-40-40V360c0-.9 0-1.9 .1-2.8V287.6H32c-18 0-32-14-32-32.1c0-9 3-17 10-24L266.4 8c7-7 15-8 22-8s15 2 21 7L564.8 231.5c8 7 12 15 11 24z"/></svg>
-                <span>INÍCIO</span>
-              </div>
-              <div onclick="navigation('fotospousada.html')" class="item-menu">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M0 96C0 60.7 28.7 32 64 32H448c35.3 0 64 28.7 64 64V416c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V96zM323.8 202.5c-4.5-6.6-11.9-10.5-19.8-10.5s-15.4 3.9-19.8 10.5l-87 127.6L170.7 297c-4.6-5.7-11.5-9-18.7-9s-14.2 3.3-18.7 9l-64 80c-5.8 7.2-6.9 17.1-2.9 25.4s12.4 13.6 21.6 13.6h96 32H424c8.9 0 17.1-4.9 21.2-12.8s3.6-17.4-1.4-24.7l-120-176zM112 192a48 48 0 1 0 0-96 48 48 0 1 0 0 96z"/></svg>
-                <span>FOTOS POUSADA</span>
-              </div>
-              <div onclick="navigation('fotoslumiar.html')" class="item-menu">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M149.1 64.8L138.7 96H64C28.7 96 0 124.7 0 160V416c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V160c0-35.3-28.7-64-64-64H373.3L362.9 64.8C356.4 45.2 338.1 32 317.4 32H194.6c-20.7 0-39 13.2-45.5 32.8zM256 192a96 96 0 1 1 0 192 96 96 0 1 1 0-192z"/></svg>
-                <span>FOTOS LUMIAR</span>
-              </div>
-              <div onclick="navigation('reserva.html')" class="item-menu">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M216 64c-13.3 0-24 10.7-24 24s10.7 24 24 24h16v33.3C119.6 157.2 32 252.4 32 368H480c0-115.6-87.6-210.8-200-222.7V112h16c13.3 0 24-10.7 24-24s-10.7-24-24-24H256 216zM24 400c-13.3 0-24 10.7-24 24s10.7 24 24 24H488c13.3 0 24-10.7 24-24s-10.7-24-24-24H24z"/></svg>
-                <span>RESERVAS</span>
-              </div>
-              <div onclick="navigation('maisfotos.html')" class="item-menu">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M160 32c-35.3 0-64 28.7-64 64V320c0 35.3 28.7 64 64 64H512c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H160zM396 138.7l96 144c4.9 7.4 5.4 16.8 1.2 24.6S480.9 320 472 320H328 280 200c-9.2 0-17.6-5.3-21.6-13.6s-2.9-18.2 2.9-25.4l64-80c4.6-5.7 11.4-9 18.7-9s14.2 3.3 18.7 9l17.3 21.6 56-84C360.5 132 368 128 376 128s15.5 4 20 10.7zM192 128a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zM48 120c0-13.3-10.7-24-24-24S0 106.7 0 120V344c0 75.1 60.9 136 136 136H456c13.3 0 24-10.7 24-24s-10.7-24-24-24H136c-48.6 0-88-39.4-88-88V120z"/></svg>
-                <span>MAIS FOTOS</span>
-              </div>
-              <div onclick="navigation('videospousada.html')" class="item-menu">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M0 128C0 92.7 28.7 64 64 64H320c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128zM559.1 99.8c10.4 5.6 16.9 16.4 16.9 28.2V384c0 11.8-6.5 22.6-16.9 28.2s-23 5-32.9-1.6l-96-64L416 337.1V320 192 174.9l14.2-9.5 96-64c9.8-6.5 22.4-7.2 32.9-1.6z"/></svg>
-                <span>VÍDEOS</span>
-              </div>
-            </div>
-
-            <div class="px-4">
-                <!-- Título -->
-                <div class="px-4 pt-3 text-center mb-4">
-                    <div class="p-2 bg-light rounded-pill border text-muted small d-inline-block px-3">
-                        <strong>Fotos da pousada</strong>
-                    </div>
-                </div>
-
-                <!-- Cabeçalho de Boas-vindas -->
-                <div class="px-4 pt-3 text-center mb-4">
-                    <div class="p-2 bg-light rounded-pill border text-muted small d-inline-block px-3">
-                        Site oficial: <strong class="text-dark">Lumiar</strong> • 
-                        <strong>Nova Friburgo</strong> • 
-                        <strong>Rio de Janeiro</strong>
-                    </div>
-                </div>
-
-                <!-- Galeria de Fotos Organizada -->
-                <div class="photo-grid-container">
-                    <!-- Foto 1 (Destaque Cheia) -->
-                    <div class="photo-card full-width">
-                        <img src="./assets/fotospousada/x20.webp" alt="Pousada Lumiar Destaque" onclick="loadImage('./assets/fotospousada/x20.webp')" data-bs-toggle="modal" data-bs-target="#exampleModal">
-                    </div>
-
-                    <!-- Pares de Fotos -->
-                    <div class="photo-card">
-                        <img src="./assets/fotospousada/x21.webp" alt="Pousada Lumiar" onclick="loadImage('./assets/fotospousada/x21.webp')" data-bs-toggle="modal" data-bs-target="#exampleModal">
-                    </div>
-                    <div class="photo-card">
-                        <img src="./assets/fotospousada/x22.webp" alt="Pousada Lumiar" onclick="loadImage('./assets/fotospousada/x22.webp')" data-bs-toggle="modal" data-bs-target="#exampleModal">
-                    </div>
-
-                    <div class="photo-card">
-                        <img src="./assets/fotospousada/x1.webp" alt="Pousada Lumiar" onclick="loadImage('./assets/fotospousada/x1.webp')" data-bs-toggle="modal" data-bs-target="#exampleModal">
-                    </div>
-                    <div class="photo-card">
-                        <img src="./assets/fotospousada/x2.webp" alt="Pousada Lumiar" onclick="loadImage('./assets/fotospousada/x2.webp')" data-bs-toggle="modal" data-bs-target="#exampleModal">
-                    </div>
-
-                    <div class="photo-card">
-                        <img src="./assets/fotospousada/x3.webp" alt="Pousada Lumiar" onclick="loadImage('./assets/fotospousada/x3.webp')" data-bs-toggle="modal" data-bs-target="#exampleModal">
-                    </div>
-                    <div class="photo-card">
-                        <img src="./assets/fotospousada/x4.webp" alt="Pousada Lumiar" onclick="loadImage('./assets/fotospousada/x4.webp')" data-bs-toggle="modal" data-bs-target="#exampleModal">
-                    </div>
-
-                    <div class="photo-card">
-                        <img src="./assets/fotospousada/x5.webp" alt="Pousada Lumiar" onclick="loadImage('./assets/fotospousada/x5.webp')" data-bs-toggle="modal" data-bs-target="#exampleModal">
-                    </div>
-                    <div class="photo-card">
-                        <img src="./assets/fotospousada/x6.webp" alt="Pousada Lumiar" onclick="loadImage('./assets/fotospousada/x6.webp')" data-bs-toggle="modal" data-bs-target="#exampleModal">
-                    </div>
-
-                    <div class="photo-card">
-                        <img src="./assets/fotospousada/x7.webp" alt="Pousada Lumiar" onclick="loadImage('./assets/fotospousada/x7.webp')" data-bs-toggle="modal" data-bs-target="#exampleModal">
-                    </div>
-                    <div class="photo-card">
-                        <script>(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-                            (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-                            m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-                            })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-                        
-                            ga('create', 'UA-47768371-1', 'pousadalumiar.com');
-                            ga('send', 'pageview');
-                        
-                        </script>
-                        <img src="./assets/fotospousada/x8.webp" alt="Pousada Lumiar" onclick="loadImage('./assets/fotospousada/x8.webp')" data-bs-toggle="modal" data-bs-target="#exampleModal">
-                    </div>
-                    <div class="photo-card">
-                        <img src="./assets/fotospousada/x9.webp" alt="Pousada Lumiar" onclick="loadImage('./assets/fotospousada/x9.webp')" data-bs-toggle="modal" data-bs-target="#exampleModal">
-                    </div>
-                    <div class="photo-card">
-                        <img src="./assets/fotospousada/x10.webp" alt="Pousada Lumiar" onclick="loadImage('./assets/fotospousada/x10.webp')" data-bs-toggle="modal" data-bs-target="#exampleModal">
-                    </div>
-                    <div class="photo-card">
-                        <img src="./assets/fotospousada/x11.webp" alt="Pousada Lumiar" onclick="loadImage('./assets/fotospousada/x11.webp')" data-bs-toggle="modal" data-bs-target="#exampleModal">
-                    </div>
-                    <div class="photo-card">
-                        <img src="./assets/fotospousada/x12.webp" alt="Pousada Lumiar" onclick="loadImage('./assets/fotospousada/x12.webp')" data-bs-toggle="modal" data-bs-target="#exampleModal">
-                    </div>
-                    <div class="photo-card">
-                        <img src="./assets/fotospousada/x13.webp" alt="Pousada Lumiar" onclick="loadImage('./assets/fotospousada/x13.webp')" data-bs-toggle="modal" data-bs-target="#exampleModal">
-                    </div>
-
-                    <div class="photo-card">
-                        <img src="./assets/fotospousada/x14.webp" alt="Pousada Lumiar" onclick="loadImage('./assets/fotospousada/x14.webp')" data-bs-toggle="modal" data-bs-target="#exampleModal">
-                    </div>
-                    <div class="photo-card">
-                        <img src="./assets/fotospousada/x15.webp" alt="Pousada Lumiar" onclick="loadImage('./assets/fotospousada/x15.webp')" data-bs-toggle="modal" data-bs-target="#exampleModal">
-                    </div>
-                </div>
-
-                <!-- Seção Fale Conosco -->
-                <div class="text-center my-4">
-                    <h4 class="fw-bold">Fale conosco!</h4>
-                </div>
-
-                <!-- Cards de Contato & Redes Sociais (Grid de 3 colunas) -->
-                <div class="mb-5">
-                    <div class="contact-grid">
-                        <a href="https://api.whatsapp.com/send?phone=5522998790621" class="contact-saas-card">
-                            <img src="./assets/whatsapp-image.webp" width="48" height="48" class="rounded-circle object-fit-cover" alt="whatsapp">
-                            <div>
-                                <p class="mb-0 fw-bold small">WhatsApp</p>
-                                <span class="text-muted small">(22) 99879-0621</span>
-                            </div>
-                        </a>
-
-                        <a href="https://instagram.com/pousadalumiar_reserva?utm_source=qr&igshid=MzNlNGNkZWQ4Mg%3D%3D" class="contact-saas-card">
-                            <img src="./assets/imagem-instagram.webp" width="48" height="48" class="rounded-circle object-fit-cover" alt="instagram">
-                            <div>
-                                <p class="mb-0 fw-bold small">Instagram</p>
-                                <span class="text-muted small">Siga nossa página</span>
-                            </div>
-                        </a>
-
-                        <a href="https://pt-br.facebook.com/pousadaalumiar/" class="contact-saas-card">
-                            <img src="./assets/facebook-img.webp" width="48" height="48" class="rounded-circle object-fit-cover" alt="facebook">
-                            <div>
-                                <p class="mb-0 fw-bold small">Facebook</p>
-                                <span class="text-muted small">Curta nossa página</span>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Rodapé -->
-                <footer class="text-center text-muted border-top pt-3 pb-2" style="font-size: 0.75rem;">
-                  <p class="mb-0">Pousada em Lumiar • Hospedagem Centro • RJ. Todos os direitos reservados.</p>
-                  <p class="mb-0">© 2019 Ainertec — Tecnologia • Inovação</p>
-                </footer>
-
-            </div>
-        </div>
-
-        <!-- Scripts do Bootstrap -->
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script>
-        
-        <script>
-            const URLBASE = "http://pousadalumiar.com"
-            function navigation(route) {
-                window.location.href = `${URLBASE}/${route}`
-            }
-            function loadImage(url) {
-                document.getElementById('modalImage').innerHTML = `<img src="${url}" class="img-fluid rounded shadow-lg" style="max-height: 85vh;" alt="Foto Ampliada">`
-            }
-        </script>
-    </body>
+    <link rel="preconnect" href="https://www.youtube-nocookie.com" />
+    <link rel="dns-prefetch" href="https://www.google.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preload" as="image" href="/assets/banner.webp" fetchpriority="high" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
