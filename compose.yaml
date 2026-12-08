@@ -1,0 +1,45 @@
+# =============================================================================
+# Pousada Lumiar -- site estatico (build Vite servido por nginx)
+# =============================================================================
+#
+#   docker compose up -d --build
+#
+# Publica APENAS 127.0.0.1:8095 (loopback): ninguem alcanca o site direto, a
+# unica entrada publica e a borda `nginx` (../../nginx), que faz 80/443 + TLS e
+# proxy por server_name para esta porta.
+#
+# O DNS pousadalumiar.ainertec.com.br deve apontar para o mesmo servidor dos
+# outros servicos (borda). O vhost da borda esta em
+# ../nginx/nginx/vhosts/pousadalumiar.conf.
+#
+# Windows/macOS (sem network_mode: host na borda): troque a porta por
+# host.docker.internal ou publique em 127.0.0.1 -- em ambos o proxy da borda
+# deve apontar para 127.0.0.1:8095 (Linux) ou host.docker.internal:8095.
+# =============================================================================
+
+name: pousadalumiar
+
+services:
+  site:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: pousadalumiar-site:latest
+    container_name: pousadalumiar-site
+    restart: unless-stopped
+
+    # SOMENTE loopback: a borda (nginx) alcanca 127.0.0.1:8095.
+    # A porta interna (8080) e a do nginx/pousadalumiar.conf do container;
+    # para alterar, defina SITE_PORTA_HOST / SITE_PORTA_INTERNA no ambiente e
+    # ajuste o `listen` no nginx/pousadalumiar.conf do container.
+    ports:
+      - '127.0.0.1:${SITE_PORTA_HOST:-8095}:${SITE_PORTA_INTERNA:-8080}'
+
+    environment:
+      TZ: ${TZ:-America/Sao_Paulo}
+
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '5'

@@ -1,0 +1,18 @@
+# Dependências e build locais (o build acontece dentro da imagem)
+node_modules
+dist
+
+# Ambiente / editor / SO
+.env
+.env.*
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# Git e temporários
+.git
+.gitignore
+*.log
+tmp-*
+*.tmp
