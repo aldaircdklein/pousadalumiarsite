@@ -1,6 +1,10 @@
 import styled from 'styled-components'
 import { media, theme } from '../styles/theme.jsx'
 
+/**
+ * Ajustes locais da landing que complementam os estilos globais.
+ * (O `Section $tone="dark"` já aplica as cores corretas de título/kicker.)
+ */
 export const Steps = styled.ol`
   display: grid;
   grid-template-columns: 1fr;

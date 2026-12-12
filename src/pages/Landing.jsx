@@ -1,8 +1,11 @@
+import { Link } from 'react-router-dom'
 import Hero from '../components/Hero.jsx'
 import Carousel from '../components/Carousel.jsx'
 import ContactCards from '../components/ContactCards.jsx'
+import VideoLibrary from '../components/VideoLibrary.jsx'
 import { ButtonAnchor, DarkButtonAnchor } from '../components/Button.jsx'
 import { site } from '../data/site.js'
+import { videos } from '../data/videos.js'
 import { homeQuartos, lumiarPhotos } from '../data/galleries.js'
 import useSeo, { breadcrumbJsonLd, lodgingJsonLd } from '../hooks/useSeo.js'
 import {
@@ -13,7 +16,16 @@ import {
   SectionText,
   SectionTitle
 } from '../components/Layout.styles.js'
-import { IconCoffee, IconLeaf, IconParking, IconPin, IconStar, IconWhatsApp, IconWifi } from '../components/icons.jsx'
+import {
+  IconArrowRight,
+  IconCoffee,
+  IconLeaf,
+  IconParking,
+  IconPin,
+  IconStar,
+  IconWhatsApp,
+  IconWifi
+} from '../components/icons.jsx'
 import { CenterActions, SecondaryAction } from './Page.styles.js'
 import { FaqItem, FaqList, Perk, PerkGrid, PriceTag, ProductFrame, Step, Steps } from './Landing.styles.js'
 
@@ -150,8 +162,8 @@ export default function Landing() {
       <Section $tone="dark">
         <Container>
           <SectionHead>
-            <SectionKicker style={{ color: '#c8a96a' }}>Como reservar</SectionKicker>
-            <SectionTitle style={{ color: '#f7f4ed' }}>Três passos e pronto</SectionTitle>
+            <SectionKicker>Como reservar</SectionKicker>
+            <SectionTitle>Três passos e pronto</SectionTitle>
             <SectionText $tone="dark">Simples, direto e sem burocracia.</SectionText>
           </SectionHead>
           <Steps>
@@ -191,6 +203,32 @@ export default function Landing() {
             <ButtonAnchor href={site.whatsappMessage} target="_blank" rel="noopener noreferrer">
               <IconWhatsApp size={17} /> Quero reservar
             </ButtonAnchor>
+          </CenterActions>
+        </Container>
+      </Section>
+
+      <Section>
+        <Container>
+          <SectionHead>
+            <SectionKicker>Vídeo</SectionKicker>
+            <SectionTitle>Veja a pousada antes de reservar</SectionTitle>
+            <SectionText>
+              30 segundos para conhecer os ambientes, os quartos e o clima do vilarejo. O player só
+              carrega do YouTube quando você aperta o play.
+            </SectionText>
+          </SectionHead>
+
+          <VideoLibrary
+            videos={videos.slice(0, 3)}
+            categories={[]}
+            label="Vídeos em destaque da Pousada Lumiar"
+            columns={3}
+          />
+
+          <CenterActions>
+            <SecondaryAction as={Link} to="/videospousada.html">
+              Ver todos os {videos.length} vídeos <IconArrowRight size={16} />
+            </SecondaryAction>
           </CenterActions>
         </Container>
       </Section>

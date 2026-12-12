@@ -37,7 +37,8 @@ export const site = {
     'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7380.165729818967!2d-42.33212572589786!3d-22.35049976833409!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x978a570000002d%3A0x12195b3b798e3b5c!2sPousada%20Lumiar!5e0!3m2!1spt-BR!2sbr!4v1644147717474!5m2!1spt-BR!2sbr',
   mapsLink:
     'https://www.google.com/maps?q=Pousada+Lumiar,+Rua+Jorge+Jos%C3%A9+Pedro,+103,+Lumiar,+Nova+Friburgo,+RJ',
-  youtubeVideoId: '36s71R8oWGA',
+  youtubeVideoId: ['36s71R8oWGA', '43176i2HuLQ', '_kIRAVYvK18', 'H9BWDiNHkb4', '5ptLMzLQl1w'],
+  youtubeChannel: 'https://www.youtube.com/@pousadalumiar7314',
   amenities: [
     'Café da manhã incluso',
     'Wi-Fi gratuito',
