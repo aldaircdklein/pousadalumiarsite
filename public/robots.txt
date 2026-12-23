@@ -6,4 +6,4 @@ Disallow: /404.html
 User-agent: Googlebot-Image
 Allow: /assets/
 
-Sitemap: https://pousadalumiar.com/sitemap.xml
+Sitemap: https://pousadalumiar.com.br/sitemap.xml

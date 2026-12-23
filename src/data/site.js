@@ -9,7 +9,7 @@ export const site = {
   impactPhrase: 'Onde a serra encontra o seu descanso.',
   impactSubline:
     'Uma pousada acolhedora no centro de Lumiar, cercada pela Mata Atlântica e pelo som das cachoeiras.',
-  url: 'https://pousadalumiar.com',
+  url: 'https://pousadalumiar.com.br',
   phone: '(22) 99879-0621',
   phoneDigits: '5522998790621',
   whatsapp: 'https://api.whatsapp.com/send?phone=5522998790621',

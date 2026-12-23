@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import { resolve } from 'node:path'
 
 // URL canônica do site (usada em canonical, Open Graph e JSON-LD).
-export const SITE_URL = 'https://pousadalumiar.com'
+export const SITE_URL = 'https://pousadalumiar.com.br'
 
 // Cada página HTML da raiz é uma entrada do build (multipágina),
 // preservando as URLs já indexadas pelo Google.
