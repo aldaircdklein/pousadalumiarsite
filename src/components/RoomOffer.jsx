@@ -1,6 +1,7 @@
 import { ButtonAnchor } from './Button.jsx'
 import { site } from '../data/site.js'
 import {
+  IconAirConditioning,
   IconArrowRight,
   IconBed,
   IconCoffee,
@@ -9,6 +10,7 @@ import {
   IconWhatsApp,
   IconWifi
 } from './icons.jsx'
+import AmenityTag from './AmenityTag.jsx'
 import { SecondaryAction } from '../pages/Page.styles.js'
 import {
   OfferActions,
@@ -84,10 +86,13 @@ export default function RoomOffer({
 
         {highlights.length > 0 && (
           <OfferList>
-            {highlights.map(({ icon: Icon, label }) => (
+            {highlights.map(({ icon: Icon, label, partial }) => (
               <li key={label}>
                 <Icon size={15} />
-                {label}
+                <span>
+                  {label}
+                  {partial && <AmenityTag />}
+                </span>
               </li>
             ))}
           </OfferList>

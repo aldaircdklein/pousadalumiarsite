@@ -43,6 +43,7 @@ export const site = {
     'Café da manhã incluso',
     'Wi-Fi gratuito',
     'TV a cabo',
+    'Ar-condicionado (apenas alguns quartos)',
     'Estacionamento próprio',
     'Localização central em Lumiar',
     'Próximo às cachoeiras'

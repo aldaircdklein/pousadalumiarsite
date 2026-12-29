@@ -74,6 +74,11 @@ export const FeatureItem = styled.li`
     color: ${theme.colors.ink};
   }
 
+  /* Selo de comodidade condicional: aproxima-o do rótulo (o grid tem gap 10px) */
+  .amenity-tag {
+    margin-top: -5px;
+  }
+
   &:hover {
     transform: translateY(-3px);
     border-color: ${theme.colors.goldSoft};

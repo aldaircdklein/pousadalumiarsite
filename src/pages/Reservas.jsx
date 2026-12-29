@@ -113,7 +113,7 @@ export default function Reservas() {
               <SectionTitle>Informações</SectionTitle>
               <SectionText>
                 Aconchegante pousada no centro de Lumiar, com café da manhã, estacionamento próprio,
-                TV a cabo e Wi-Fi.
+                TV a cabo, Wi-Fi e ar-condicionado em alguns quartos.
               </SectionText>
               <InfoBox>
                 <p>

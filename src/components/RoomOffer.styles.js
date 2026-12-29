@@ -149,6 +149,12 @@ export const OfferList = styled.ul`
     font-size: 0.86rem;
     line-height: 1.5;
     color: ${theme.colors.ink};
+
+    /* Selo de comodidade condicional ao lado do rótulo */
+    .amenity-tag {
+      margin-left: 7px;
+      vertical-align: 1px;
+    }
   }
 
   svg {

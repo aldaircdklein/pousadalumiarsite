@@ -19,13 +19,17 @@ import {
 } from '../components/Layout.styles.js'
 import { FeatureGrid, FeatureItem, MapFrame, Split, SplitContent, SplitMedia } from '../components/Media.styles.js'
 import {
+  IconAirConditioning,
   IconArrowRight,
   IconCoffee,
+  IconParking,
   IconPin,
   IconStar,
   IconTv,
-  IconWhatsApp
+  IconWhatsApp,
+  IconWifi
 } from '../components/icons.jsx'
+import AmenityTag from '../components/AmenityTag.jsx'
 import { CarouselBlock, CarouselGrid, CtaBand, MapActions, QuickLink, QuickNav, WelcomePill } from './Home.styles.js'
 
 /**
@@ -36,9 +40,10 @@ const Reviews = lazy(() => import('../components/Reviews.jsx'))
 
 const features = [
   { icon: IconCoffee, label: 'Café da manhã' },
-  { icon: IconStar, label: 'Wi-Fi gratuito' },
+  { icon: IconWifi, label: 'Wi-Fi gratuito' },
   { icon: IconTv, label: 'TV a cabo' },
-  { icon: IconStar, label: 'Estacionamento' },
+  { icon: IconAirConditioning, label: 'Ar-condicionado', partial: true },
+  { icon: IconParking, label: 'Estacionamento' },
   { icon: IconPin, label: 'Centro de Lumiar' },
   { icon: IconStar, label: 'Atendimento acolhedor' }
 ]
@@ -70,7 +75,7 @@ export default function Home() {
   useSeo({
     title: 'Pousada Lumiar | Pousada no Centro de Lumiar – Nova Friburgo, RJ',
     description:
-      'Pousada no centro de Lumiar, Nova Friburgo (RJ), com café da manhã, wi-fi, TV a cabo e estacionamento próprio. Reserve sua estadia na serra com conforto e charme.',
+      'Pousada no centro de Lumiar, Nova Friburgo (RJ), com café da manhã, wi-fi, TV a cabo, ar-condicionado em alguns quartos e estacionamento próprio. Reserve sua estadia na serra com conforto e charme.',
     path: '/',
     image: '/assets/background.webp',
     jsonLd
@@ -89,7 +94,12 @@ export default function Home() {
         }
         lead={site.impactSubline}
         showCta
-        meta={['Café da manhã incluso', 'Wi-Fi e TV a cabo', 'Estacionamento próprio']}
+        meta={[
+          'Café da manhã incluso',
+          'Wi-Fi e TV a cabo',
+          'Estacionamento próprio',
+          'Ar-condicionado em alguns quartos'
+        ]}
       />
 
       <Section $compact $tone="sand">
@@ -129,10 +139,11 @@ export default function Home() {
           </SectionHead>
 
           <FeatureGrid>
-            {features.map(({ icon: Icon, label }) => (
+            {features.map(({ icon: Icon, label, partial }) => (
               <FeatureItem key={label}>
                 <Icon size={24} />
                 <span>{label}</span>
+                {partial && <AmenityTag />}
               </FeatureItem>
             ))}
           </FeatureGrid>

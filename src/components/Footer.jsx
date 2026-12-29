@@ -18,8 +18,9 @@ export default function Footer() {
             </div>
           </BrandRow>
           <p>
-            Hospedagem aconchegante no centro de Lumiar, com café da manhã, wi-fi, TV a cabo e
-            estacionamento próprio — a poucos minutos das cachoeiras da Mata Atlântica.
+            Hospedagem aconchegante no centro de Lumiar, com café da manhã, wi-fi, TV a cabo,
+            ar-condicionado em alguns quartos e estacionamento próprio — a poucos minutos das
+            cachoeiras da Mata Atlântica.
           </p>
           <Socials>
             <a href={site.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram da Pousada Lumiar">

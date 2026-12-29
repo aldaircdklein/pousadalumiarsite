@@ -221,6 +221,21 @@ export const IconCheck = ({ size = 20 }) => (
   </svg>
 )
 
+export const IconAirConditioning = ({ size = 20 }) => (
+  <svg {...base(size)}>
+    <rect x="3" y="4" width="18" height="7" rx="2" />
+    <path d="M6.5 8h11" />
+    <path d="M8 14.5c0 1 .9 1.5.9 2.5M12 14.5c0 1 .9 1.5.9 2.5M16 14.5c0 1 .9 1.5.9 2.5" />
+  </svg>
+)
+
+export const IconSnowflake = ({ size = 20 }) => (
+  <svg {...base(size)}>
+    <path d="M12 2.5v19M4.2 7l15.6 10M19.8 7 4.2 17" />
+    <path d="M9.5 4.5 12 6.6l2.5-2.1M9.5 19.5 12 17.4l2.5 2.1" />
+  </svg>
+)
+
 export const IconQrCode = ({ size = 20 }) => (
   <svg {...base(size)}>
     <rect x="3" y="3" width="7" height="7" rx="1.6" />

@@ -19,6 +19,7 @@ import {
   SectionTitle
 } from '../components/Layout.styles.js'
 import {
+  IconAirConditioning,
   IconArrowRight,
   IconCoffee,
   IconLeaf,
@@ -28,6 +29,7 @@ import {
   IconWhatsApp,
   IconWifi
 } from '../components/icons.jsx'
+import AmenityTag from '../components/AmenityTag.jsx'
 import { CenterActions, SecondaryAction } from './Page.styles.js'
 import { FaqItem, FaqList, Perk, PerkGrid, PriceTag, ProductFrame, Step, Steps } from './Landing.styles.js'
 
@@ -35,6 +37,12 @@ const perks = [
   { icon: IconCoffee, title: 'Café da manhã incluso', text: 'Comece o dia com um café da manhã caprichado, servido na pousada.' },
   { icon: IconWifi, title: 'Wi-Fi e TV a cabo', text: 'Conexão gratuita em toda a pousada e TV a cabo nos quartos.' },
   { icon: IconParking, title: 'Estacionamento próprio', text: 'Chegue de carro e estacione com tranquilidade, sem custo extra.' },
+  {
+    icon: IconAirConditioning,
+    title: 'Ar-condicionado',
+    text: 'Clima ameno na serra o ano todo — alguns quartos contam com ar-condicionado. Consulte a disponibilidade na reserva.',
+    partial: true
+  },
   { icon: IconPin, title: 'No centro de Lumiar', text: 'A poucos passos de restaurantes, cafés e do comércio do vilarejo.' },
   { icon: IconLeaf, title: 'Cachoeiras por perto', text: 'Rios de água cristalina e trilhas na Mata Atlântica a minutos daqui.' },
   { icon: IconStar, title: 'Atendimento acolhedor', text: 'Reserva direta com a nossa central, sem intermediários e com atenção total.' }
@@ -62,6 +70,10 @@ const faqs = [
     a: 'Sim, o café da manhã está incluso na hospedagem, servido diariamente na pousada.'
   },
   {
+    q: 'Os quartos têm ar-condicionado?',
+    a: 'Alguns quartos contam com ar-condicionado — não são todos. Avise-nos no momento da reserva que verificamos a disponibilidade de um quarto com ar-condicionado para as suas datas.'
+  },
+  {
     q: 'Quantas horas de viagem até Lumiar?',
     a: 'Cerca de 2 horas saindo do Rio de Janeiro e pouco mais de 1 hora da Região dos Lagos — um destino prático e de baixo custo de traslado.'
   }
@@ -81,7 +93,7 @@ export default function Landing() {
   useSeo({
     title: 'Pousada Lumiar | Reserve sua Estadia na Serra – Lumiar, Nova Friburgo',
     description:
-      'Reserve sua estadia na Pousada Lumiar, no centro de Lumiar (Nova Friburgo, RJ). Café da manhã, wi-fi, TV a cabo, estacionamento próprio e pagamento por PIX. Cachoeiras a poucos minutos.',
+      'Reserve sua estadia na Pousada Lumiar, no centro de Lumiar (Nova Friburgo, RJ). Café da manhã, wi-fi, TV a cabo, ar-condicionado em alguns quartos, estacionamento próprio e pagamento por PIX. Cachoeiras a poucos minutos.',
     path: '/landing.html',
     image: '/assets/banner.webp',
     jsonLd: [
@@ -104,7 +116,7 @@ export default function Landing() {
             Seu refúgio na serra, <em>a 2 horas do Rio</em>
           </>
         }
-        lead="Café da manhã, wi-fi, TV a cabo e estacionamento próprio no centro de Lumiar — com reserva prática pelo WhatsApp."
+        lead="Café da manhã, wi-fi, TV a cabo, ar-condicionado em alguns quartos e estacionamento próprio no centro de Lumiar — com reserva prática pelo WhatsApp."
         showCta
         meta={['Melhor preço direto', 'Sem intermediários', 'Confirmação rápida']}
       />
@@ -121,11 +133,14 @@ export default function Landing() {
           </SectionHead>
 
           <PerkGrid>
-            {perks.map(({ icon: Icon, title, text }) => (
+            {perks.map(({ icon: Icon, title, text, partial }) => (
               <Perk key={title}>
                 <Icon size={22} />
                 <div>
-                  <strong>{title}</strong>
+                  <strong>
+                    {title}
+                    {partial && <AmenityTag />}
+                  </strong>
                   <span>{text}</span>
                 </div>
               </Perk>

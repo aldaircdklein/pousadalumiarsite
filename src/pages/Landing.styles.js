@@ -87,6 +87,12 @@ export const Perk = styled.li`
     font-size: 0.95rem;
     color: ${theme.colors.forest};
     margin-bottom: 4px;
+
+    /* Selo de comodidade condicional ao lado do título */
+    .amenity-tag {
+      margin-left: 8px;
+      vertical-align: 1px;
+    }
   }
 
   span {

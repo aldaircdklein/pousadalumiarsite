@@ -65,7 +65,7 @@ export const lodgingJsonLd = {
   '@id': `${site.url}/#lodging`,
   name: site.name,
   description:
-    'Aconchegante pousada no centro de Lumiar, Nova Friburgo (RJ), com café da manhã, wi-fi, TV a cabo e estacionamento próprio.',
+    'Aconchegante pousada no centro de Lumiar, Nova Friburgo (RJ), com café da manhã, wi-fi, TV a cabo, ar-condicionado em alguns quartos e estacionamento próprio.',
   url: site.url,
   telephone: '+55 22 99879-0621',
   image: [
