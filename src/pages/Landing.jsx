@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom'
 import Hero from '../components/Hero.jsx'
 import Carousel from '../components/Carousel.jsx'
 import ContactCards from '../components/ContactCards.jsx'
+import PixPayment from '../components/PixPayment.jsx'
+import RoomOffer from '../components/RoomOffer.jsx'
 import VideoLibrary from '../components/VideoLibrary.jsx'
 import { ButtonAnchor, DarkButtonAnchor } from '../components/Button.jsx'
 import { site } from '../data/site.js'
@@ -49,7 +51,7 @@ const faqs = [
   },
   {
     q: 'Quais as formas de pagamento?',
-    a: 'O sinal é depositado em conta (Banco Bradesco — Ag. 0540, Conta Corrente 122-8, titular Pousada Lumiar, CNPJ 18.783.108/0001-63). Condições do restante são combinadas na reserva.'
+    a: 'Você pode pagar o sinal pelo PIX (QR Code ou chave copia e cola) ou por depósito em conta (Banco Bradesco — Ag. 0540, Conta Corrente 122-8, titular Pousada Lumiar, CNPJ 18.783.108/0001-63). As condições do restante são combinadas na reserva.'
   },
   {
     q: 'A pousada tem estacionamento?',
@@ -79,7 +81,7 @@ export default function Landing() {
   useSeo({
     title: 'Pousada Lumiar | Reserve sua Estadia na Serra – Lumiar, Nova Friburgo',
     description:
-      'Reserve sua estadia na Pousada Lumiar, no centro de Lumiar (Nova Friburgo, RJ). Café da manhã, wi-fi, TV a cabo, estacionamento próprio e cachoeiras a poucos minutos.',
+      'Reserve sua estadia na Pousada Lumiar, no centro de Lumiar (Nova Friburgo, RJ). Café da manhã, wi-fi, TV a cabo, estacionamento próprio e pagamento por PIX. Cachoeiras a poucos minutos.',
     path: '/landing.html',
     image: '/assets/banner.webp',
     jsonLd: [
@@ -156,6 +158,33 @@ export default function Landing() {
             </div>
             <Carousel images={homeQuartos} label="Quartos da Pousada Lumiar" ratio="4 / 3" interval={4200} />
           </ProductFrame>
+        </Container>
+      </Section>
+
+      <Section $compact>
+        <Container>
+          <SectionHead>
+            <SectionKicker>Valores</SectionKicker>
+            <SectionText>
+              Consulte a disponibilidade para as suas datas e reserve diretamente com a nossa
+              central pelo WhatsApp.
+            </SectionText>
+          </SectionHead>
+          <RoomOffer showReserveLink={false} />
+        </Container>
+      </Section>
+
+      <Section $tone="sand">
+        <Container>
+          <SectionHead>
+            <SectionKicker>Pagamento</SectionKicker>
+            <SectionTitle>Pague sua reserva com PIX</SectionTitle>
+            <SectionText>
+              Reserve sua hospedagem em Lumiar com praticidade: pague o sinal da diária pelo PIX via
+              QR Code ou chave copia e cola e envie o comprovante pelo WhatsApp.
+            </SectionText>
+          </SectionHead>
+          <PixPayment title={null} />
         </Container>
       </Section>
 

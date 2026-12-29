@@ -21,3 +21,7 @@ Thumbs.db
 # Temporários
 tmp-*
 *.tmp
+
+# Credenciais de serviço (NUNCA versionar)
+*-firebase-adminsdk-*.json
+*serviceAccount*.json

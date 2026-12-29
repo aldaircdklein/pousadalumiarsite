@@ -1,5 +1,7 @@
 import Hero from '../components/Hero.jsx'
 import ContactCards from '../components/ContactCards.jsx'
+import PixPayment from '../components/PixPayment.jsx'
+import RoomOffer from '../components/RoomOffer.jsx'
 import { ButtonAnchor, DarkButtonAnchor } from '../components/Button.jsx'
 import { site } from '../data/site.js'
 import useSeo, { breadcrumbJsonLd, lodgingJsonLd } from '../hooks/useSeo.js'
@@ -20,7 +22,7 @@ export default function Reservas() {
   useSeo({
     title: 'Pousada Lumiar | Informações e Reservas',
     description:
-      'Horários de check-in e check-out, formas de pagamento, informações da pousada e distâncias para Lumiar (Nova Friburgo, RJ). Reserve pelo WhatsApp (22) 99879-0621.',
+      'Horários de check-in e check-out, formas de pagamento (PIX com QR Code e depósito), informações da pousada e distâncias para Lumiar (Nova Friburgo, RJ). Reserve pelo WhatsApp (22) 99879-0621.',
     path: '/reserva.html',
     image: '/assets/banner.webp',
     jsonLd: [
@@ -90,6 +92,19 @@ export default function Reservas() {
         </Container>
       </Section>
 
+      <Section>
+        <Container>
+          <SectionHead>
+            <SectionKicker>Quartos para reserva</SectionKicker>
+            <SectionText>
+              Consulte a disponibilidade para as suas datas e reserve diretamente com a nossa
+              central pelo WhatsApp.
+            </SectionText>
+          </SectionHead>
+          <RoomOffer showReserveLink={false} />
+        </Container>
+      </Section>
+
       <Section $tone="sand">
         <Container>
           <Split $reverse>
@@ -134,7 +149,9 @@ export default function Reservas() {
             <SplitContent>
               <SectionKicker>Pagamento</SectionKicker>
               <SectionTitle>Formas de pagamento</SectionTitle>
-              <SectionText>Depósito de 50% em conta para garantir a reserva.</SectionText>
+              <SectionText>
+                Depósito de 50% para garantir a reserva, via PIX ou depósito em conta bancária.
+              </SectionText>
               <InfoBox>
                 <p>
                   <strong>Banco Bradesco</strong> · Ag: 0540 · Conta Corrente: 122-8
@@ -177,6 +194,11 @@ export default function Reservas() {
               />
             </SplitMedia>
           </Split>
+
+          <h3 style={{ marginTop: 'clamp(38px, 6vw, 64px)', marginBottom: 18, textAlign: 'center' }}>
+            Pague sua reserva com PIX
+          </h3>
+          <PixPayment tone="sand" title={null} />
         </Container>
       </Section>
 

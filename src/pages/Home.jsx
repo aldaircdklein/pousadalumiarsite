@@ -1,7 +1,9 @@
+import { lazy, Suspense, useCallback, useState } from 'react'
 import Hero from '../components/Hero.jsx'
 import Carousel from '../components/Carousel.jsx'
 import ContactCards from '../components/ContactCards.jsx'
 import OfficialToast from '../components/OfficialToast.jsx'
+import RoomOffer from '../components/RoomOffer.jsx'
 import { Button, ButtonAnchor, DarkButtonAnchor } from '../components/Button.jsx'
 import { site } from '../data/site.js'
 import { homeLumiar, homeQuartos } from '../data/galleries.js'
@@ -26,6 +28,12 @@ import {
 } from '../components/icons.jsx'
 import { CarouselBlock, CarouselGrid, CtaBand, MapActions, QuickLink, QuickNav, WelcomePill } from './Home.styles.js'
 
+/**
+ * A seção de avaliações carrega o SDK do Firebase sob demanda (code-split),
+ * para não pesar o primeiro paint da Home nem as demais páginas.
+ */
+const Reviews = lazy(() => import('../components/Reviews.jsx'))
+
 const features = [
   { icon: IconCoffee, label: 'Café da manhã' },
   { icon: IconStar, label: 'Wi-Fi gratuito' },
@@ -36,13 +44,36 @@ const features = [
 ]
 
 export default function Home() {
+  const [reviewSummary, setReviewSummary] = useState(null)
+
+  const handleSummary = useCallback((summary) => {
+    setReviewSummary((prev) =>
+      prev && prev.count === summary.count && prev.average === summary.average ? prev : summary
+    )
+  }, [])
+
+  // SEO: inclui AggregateRating no JSON-LD da pousada quando há avaliações.
+  const jsonLd =
+    reviewSummary?.count > 0
+      ? {
+          ...lodgingJsonLd,
+          aggregateRating: {
+            '@type': 'AggregateRating',
+            ratingValue: Number(reviewSummary.average.toFixed(1)),
+            reviewCount: reviewSummary.count,
+            bestRating: 5,
+            worstRating: 1
+          }
+        }
+      : lodgingJsonLd
+
   useSeo({
     title: 'Pousada Lumiar | Pousada no Centro de Lumiar – Nova Friburgo, RJ',
     description:
       'Pousada no centro de Lumiar, Nova Friburgo (RJ), com café da manhã, wi-fi, TV a cabo e estacionamento próprio. Reserve sua estadia na serra com conforto e charme.',
     path: '/',
     image: '/assets/background.webp',
-    jsonLd: lodgingJsonLd
+    jsonLd
   })
 
   return (
@@ -132,6 +163,15 @@ export default function Home() {
         </Container>
       </Section>
 
+      <Section $compact>
+        <Container>
+          <SectionHead>
+            <SectionKicker>Quartos para reserva</SectionKicker>
+          </SectionHead>
+          <RoomOffer />
+        </Container>
+      </Section>
+
       <Section>
         <Container>
           <Split>
@@ -188,6 +228,22 @@ export default function Home() {
               <IconPin size={16} /> Abrir no Google Maps
             </DarkButtonAnchor>
           </MapActions>
+        </Container>
+      </Section>
+
+      <Section>
+        <Container>
+          <SectionHead>
+            <SectionKicker>Avaliações</SectionKicker>
+            <SectionTitle>O que dizem os nossos hóspedes</SectionTitle>
+            <SectionText>
+              Avaliações reais de quem já se hospedou na Pousada Lumiar, em Lumiar, Nova Friburgo.
+              Compartilhe também a sua experiência.
+            </SectionText>
+          </SectionHead>
+          <Suspense fallback={<p style={{ textAlign: 'center' }}>Carregando avaliações…</p>}>
+            <Reviews onSummary={handleSummary} />
+          </Suspense>
         </Container>
       </Section>
 

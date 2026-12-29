@@ -207,3 +207,25 @@ export const IconLeaf = ({ size = 20 }) => (
     <path d="M4.5 19.5C8 16 12.5 12.5 16.5 9.5" />
   </svg>
 )
+
+export const IconCopy = ({ size = 20 }) => (
+  <svg {...base(size)}>
+    <rect x="9" y="9" width="11" height="11" rx="2.4" />
+    <path d="M5.5 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v.5" />
+  </svg>
+)
+
+export const IconCheck = ({ size = 20 }) => (
+  <svg {...base(size)}>
+    <path d="m4.5 12.5 5 5 10-11" />
+  </svg>
+)
+
+export const IconQrCode = ({ size = 20 }) => (
+  <svg {...base(size)}>
+    <rect x="3" y="3" width="7" height="7" rx="1.6" />
+    <rect x="14" y="3" width="7" height="7" rx="1.6" />
+    <rect x="3" y="14" width="7" height="7" rx="1.6" />
+    <path d="M14 14h3v3h-3zM20 14v.01M14 20h3M20 17.5v3.5" />
+  </svg>
+)
