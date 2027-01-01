@@ -16,16 +16,18 @@ const page = document.documentElement.dataset.page
  * análise (`whatsapp_click` / `phone_click`), sem contar como conversão.
  */
 const GOOGLE_ADS_ID = 'AW-800067962'
-const WHATSAPP_CONVERSION_LABEL = ''
+const WHATSAPP_CONVERSION_LABEL = '3aSfCI-Z0dkdEPqiwP0C'
 const PHONE_CONVERSION_LABEL = ''
 
 const trackConversion = (eventName, label) => {
   if (typeof window.gtag !== 'function') return
+  // beacon: garante o envio do hit mesmo quando o clique navega para fora da página
+  const options = { transport_type: 'beacon' }
   if (label) {
-    window.gtag('event', 'conversion', { send_to: `${GOOGLE_ADS_ID}/${label}` })
+    window.gtag('event', 'conversion', { ...options, send_to: `${GOOGLE_ADS_ID}/${label}` })
     return
   }
-  window.gtag('event', eventName, { send_to: GOOGLE_ADS_ID })
+  window.gtag('event', eventName, { ...options, send_to: GOOGLE_ADS_ID })
 }
 
 // Cliques em links de WhatsApp e telefone (âncoras com href em todo o site)
